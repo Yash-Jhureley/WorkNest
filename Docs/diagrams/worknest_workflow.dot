@@ -1,0 +1,17 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="white", pad="0.22", nodesep="0.22", ranksep="0.28", fontname="Arial", label="WorkNest - Internal Talent Workflow", labelloc="t", fontsize=18, fontcolor="#17365D"];
+ node [shape=box, style="rounded,filled", fontname="Arial", fontsize=10, color="#B8C8D9", margin="0.16,0.10", width=4.8];
+ edge [fontname="Arial", fontsize=9, color="#60758A", arrowsize=0.7];
+ release [label="1. Project manager submits employee release forecast", fillcolor="#EAF1F8"];
+ pool [label="2. RAD reviews and confirms employee availability", fillcolor="#D9F1EF"];
+ profile [label="3. Employee updates resume and verifies skills profile", fillcolor="#EAF1F8"];
+ demand [label="4. Project manager submits staffing demand", fillcolor="#FFF2D9"];
+ match [label="5. RAD runs mandatory filters + explainable candidate ranking", fillcolor="#DCEBFA"];
+ application [label="6. Employee applies / RAD screens and verifies candidate", fillcolor="#F4F7FA"];
+ approvals [label="7. Manager forwards candidate -> TL accepts", fillcolor="#FFF2D9"];
+ interview [label="8. RAD schedules one interview round; feedback recorded", fillcolor="#FCE8E8"];
+ decision [label="9. Manager selects -> RAD confirms allocation", fillcolor="#D9F1EF"];
+ assigned [label="10. Employee is assigned to the new project", fillcolor="#EAF1F8"];
+ release -> pool -> profile -> match -> application -> approvals -> interview -> decision -> assigned;
+ demand -> match;
+}

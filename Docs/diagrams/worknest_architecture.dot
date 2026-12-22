@@ -1,0 +1,21 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.45", fontname="Arial", label="WorkNest - Local MVP Architecture", labelloc="t", fontsize=20, fontcolor="#17365D"];
+ node [shape=box, style="rounded,filled", fontname="Arial", fontsize=10, color="#B8C8D9", penwidth=1.2, margin="0.16,0.10"];
+ edge [fontname="Arial", fontsize=9, color="#60758A", arrowsize=0.75];
+ users [label="Employees | Project Managers | Team Leads\nRAD Team | Administrator", fillcolor="#EAF1F8"];
+ ui [label="React Frontend\nRole-based dashboards | Forms | Resume upload", fillcolor="#DCEBFA"];
+ api [label="Spring Boot 3.5.x REST API\nSpring Security + JWT | Validation | OpenAPI", fillcolor="#D9F1EF"];
+ subgraph cluster_modules { label="Modular Monolith - Feature Packages"; color="#C5D4E2"; style="rounded"; fontsize=11; fontname="Arial";
+  auth [label="Identity & Employee Profile", fillcolor="#F4F7FA"];
+  project [label="Project & Release Forecast", fillcolor="#F4F7FA"];
+  resume [label="Resume & Skill Verification", fillcolor="#F4F7FA"];
+  match [label="Staffing Demand & Matching", fillcolor="#F4F7FA"];
+  recruit [label="Interview & Allocation", fillcolor="#F4F7FA"];
+ }
+ db [label="MySQL 8\nEmployees | Projects | Releases | Demands\nApplications | Interviews | Allocations", fillcolor="#FFF2D9"];
+ files [label="Protected Local File Storage\nUploaded PDF resumes", fillcolor="#FCE8E8"];
+ users -> ui; ui -> api [label="HTTPS / JSON REST"];
+ api -> auth; api -> project; api -> resume; api -> match; api -> recruit;
+ auth -> db; project -> db; resume -> db; match -> db; recruit -> db;
+ resume -> files [label="PDFBox text extraction"];
+}

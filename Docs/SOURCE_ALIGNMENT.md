@@ -1,0 +1,9 @@
+SOURCE ALIGNMENT AND DESIGN DECISIONS
+
+1. WorkNest_Project_Review.pdf (one page) is the controlling scope reference for this revision. It proposes a 4-5 student, 2-3 week, localhost project with employee/admin, attendance/work records, project/resource management, resume marketplace and recruitment/allocation modules. It gives the workflow: project release -> R&D pool -> resume analysis -> role matching -> application -> R&D verification -> manager forwarding -> TL approval -> interview -> manager selection -> R&D allocation. It specifies Java 17, Spring Boot 3.5.x, React, MySQL 8, Spring Security/JWT, JPA and PDFBox; text-based PDF parsing, one resume template, one interview round and basic feedback; payroll, full appraisal, OCR and external AI deferred.
+
+2. NexusFlow_Project_Plan.pdf (8 pages) contributes reusable enterprise platform ideas: role separation, approval sequences, workflow state transitions, audit trail, layered backend structure, modular monolith, REST APIs, validation, testing and operational discipline. Its broad service-ticket/SLA/search features are not part of this WorkNest MVP.
+
+3. This revision chooses only five buildable functional areas for the team: (i) identity/profile/roles, (ii) project/resource release, (iii) resume and skills, (iv) staffing demand + applications + deterministic explainable matching, (v) recruitment/interview/allocation. Attendance, leave, worksheet, payroll, appraisal, ticketing, complex SLA, OCR, external AI, multi-round interviews, microservices and cloud deployment are deferred.
+
+4. Illustrative matching weights (50% skills, 20% experience, 20% availability, 10% domain/context) are implementation placeholders, not source-defined or validated HR policy. They must be reviewed by RAD and applied only as human decision support.

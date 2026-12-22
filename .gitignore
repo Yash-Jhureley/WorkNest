@@ -1,0 +1,78 @@
+# Local planning file (do not push to GitHub)
+PROJECT_PLAN.md
+Docs/documents/10_Learning_Roadmap_Team_Split_and_3_Week_Plan.docx
+Docs/documents/11_AI_Toolchain_and_Responsible_Use.docx
+Docs/documents/12_AI_Prompt_Library_All_Phases.docx
+Docs/documents/14_Definition_of_Done_and_Final_Demo.docx
+/prompts/*
+
+# Environment variables & local secrets
+.env
+.env.*
+!.env.example
+*.local
+application-local.yml
+application-local.yaml
+application-local.properties
+**/src/main/resources/application-local.yml
+**/src/main/resources/application-local.yaml
+**/src/main/resources/application-local.properties
+
+# Uploaded resumes & private local file storage
+storage/
+uploads/
+**/storage/resumes/
+*.pdf.tmp
+
+# Backend (Java / Maven / Spring Boot)
+target/
+**/target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.war
+*.ear
+*.log
+hs_err_pid*
+replay_pid*
+
+# Frontend (Node / React / Vite)
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+build/
+**/build/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Testing & coverage
+coverage/
+**/coverage/
+
+# IDE & editor files
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# Temporary files
+*.tmp
+*.swp
+*.swo
+*~
